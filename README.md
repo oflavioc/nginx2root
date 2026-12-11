@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="nginx2root — Segurança Descomplicada · CVE-2026-123007 + siblings" width="880">
+  <img src="docs/banner.png" alt="nginx2root — Segurança Descomplicada · CVE-2026-123007 + siblings" width="880">
 </p>
 
-# <img src="docs/logo.svg" alt="" width="34" align="top"> nginx2root
+# <img src="docs/logo.png" alt="" width="34" align="top"> nginx2root
 
 **Independent calibration, detection, and lab confirmation for the nginx2root
 vulnerability set (CVE-2026-123007 and siblings) — _Segurança Descomplicada_.**
