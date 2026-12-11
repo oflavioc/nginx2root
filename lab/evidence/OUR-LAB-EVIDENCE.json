@@ -1,0 +1,59 @@
+{
+  "artifact": "nginx2root unified \u2014 our own lab evidence (CVE-2026-123007 accounting differential)",
+  "generated_utc": "2026-12-11T16:59:29.921906Z",
+  "lab": {
+    "host": "isolated container, x86-64, 2 vCPU, loopback only",
+    "transport": "cleartext h2c (no TLS)",
+    "vuln": {
+      "version": "1.31.8",
+      "source_tag": "release-1.31.8",
+      "sbin_sha256": "e37603d89c390473100f1f60c9c2e946f04d2978cf06503681e51e3e07c0c618"
+    },
+    "patched": {
+      "version": "1.31.9",
+      "source_tag": "release-1.31.9",
+      "sbin_sha256": "8a7a415826e90bb5e511ae374ffd97de4f7fc7303bc684cecab96cabe21dfb90"
+    },
+    "resource": {
+      "path": "/big.bin",
+      "bytes": 8388608,
+      "sha256": "ef96976f810d9487d3ae5d53d1039c3a4e3edf8ce6f3a3780e96716ef7d1a917"
+    },
+    "probe_tool": {
+      "name": "nginxn.py probe",
+      "sha256": "108bcc7b6779406d07615f6f47e31b3cf071799a1bbbe400ba8018efc5ed3c86"
+    }
+  },
+  "runs": [
+    {
+      "config": "default buffers",
+      "mode": "draining",
+      "vuln": "OVER-CREDIT",
+      "patched": "OVER-CREDIT",
+      "discriminates": false,
+      "note": "false-positive on patched; loopback kernel drains socket so send_queued ~0 at RST, precondition unmet"
+    },
+    {
+      "config": "default buffers",
+      "mode": "zerowin",
+      "vuln": "OVER-CREDIT",
+      "patched": "OVER-CREDIT",
+      "discriminates": false,
+      "note": "false-positive on patched; send buffers still absorb the queued mass"
+    },
+    {
+      "config": "listen sndbuf=16k rcvbuf=16k",
+      "mode": "zerowin",
+      "vuln": "NO OVER-CREDIT",
+      "patched": "NO OVER-CREDIT",
+      "discriminates": false,
+      "note": "false-negative on vuln; tight buffers break the fill/mass precondition and the connection closes early"
+    }
+  ],
+  "source_confirmation": {
+    "patch": "lab/evidence/nginx-1.31.8-to-1.31.9-http2.patch",
+    "cve_2026_123007": "window-update bound check gains the send_queued term: `window > MAX - send_window` -> `window > MAX - send_window - send_queued`; new send_queued field tracks queued-but-unsent bytes so the post-RST refund cannot over-credit.",
+    "cve_2026_123633": "ngx_http_v2_create_stream() now calls ngx_reusable_connection(c, 0), removing an active connection from the reusable list (the use-after-free root cause Wiz described)."
+  },
+  "conclusion": "On this isolated loopback lab the single-connection h2c accounting probe did NOT discriminate 1.31.8 from 1.31.9 in any of three configurations: it is precondition-sensitive (queued-byte lower bound) and its output is a liveness SIGNATURE, never a patch verdict. The source diff independently proves 1.31.9 fixes both HTTP/2 CVEs. This reproduces and reinforces the calibration thesis: calibrate the queued-byte precondition and always run a known-patched control on the same transport; never read a probe result as remote patch status."
+}

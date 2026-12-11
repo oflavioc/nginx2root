@@ -1,0 +1,55 @@
+{
+  "view": "onhost",
+  "version": "1.31.9",
+  "features": {
+    "http2": true,
+    "http2+up": false,
+    "http3": false,
+    "http3+up": false,
+    "resolver": false,
+    "mail": false
+  },
+  "cves": [
+    {
+      "cve": "CVE-2026-123007",
+      "status": "NOT-AFFECTED",
+      "confidence": "high",
+      "feature": "http2",
+      "feature_present": true,
+      "why": "version 1.31.9 >= fixed release"
+    },
+    {
+      "cve": "CVE-2026-123633",
+      "status": "NOT-AFFECTED",
+      "confidence": "high",
+      "feature": "http2+up",
+      "feature_present": false,
+      "why": "version 1.31.9 >= fixed release"
+    },
+    {
+      "cve": "CVE-2026-123634",
+      "status": "NOT-AFFECTED",
+      "confidence": "high",
+      "feature": "resolver",
+      "feature_present": false,
+      "why": "version 1.31.9 >= fixed release"
+    },
+    {
+      "cve": "CVE-2026-121810",
+      "status": "NOT-AFFECTED",
+      "confidence": "high",
+      "feature": "http3+up",
+      "feature_present": false,
+      "why": "version 1.31.9 >= fixed release"
+    },
+    {
+      "cve": "CVE-2026-113425",
+      "status": "NOT-AFFECTED",
+      "confidence": "high",
+      "feature": "mail",
+      "feature_present": false,
+      "why": "version 1.31.9 >= fixed release"
+    }
+  ],
+  "note": "Build/banner version can be a distro backport. Confirm patch state with the package revision: dpkg -l nginx-core | rpm -q nginx | apk info nginx."
+}

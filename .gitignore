@@ -1,0 +1,7 @@
+# NEVER commit fetched upstream exploit code, run work-dirs, venvs or secrets
+nginxn-exploit-work/
+rapid7-CVE-2026-123007/
+**/.venv/
+*.key
+*.env
+__pycache__/

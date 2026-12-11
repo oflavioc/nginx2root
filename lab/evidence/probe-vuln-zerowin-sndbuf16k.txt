@@ -1,0 +1,8 @@
+== stage 1: preface + SETTINGS; fill connection window via Range
+== stage 2: WINDOW_UPDATE(0, MAX)
+== stage 3: queue mass on 1 stream(s), mode=zerowin
+== stage 4: WINDOW_UPDATE(0, 4 MiB) refund + RST (no bail; rejection is NOT the verdict)
+== stage 5: probe WINDOW_UPDATE(0, 1)
+== stage 6: sync PING (liveness on a possibly-corrupted window)
+>>> NO OVER-CREDIT: TCP closed after the probe (PATCHED-like)
+Accounting test only; it does NOT demonstrate code execution.

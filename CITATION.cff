@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use nginx2root, please cite it as below."
+title: nginx2root
+abstract: >-
+  Independent calibration, three-valued detection, and from-source lab confirmation
+  for the nginx2root vulnerability set (CVE-2026-123007 and siblings). Consolidated
+  intelligence on five nginx memory-corruption CVEs, a detector that returns
+  vulnerable-candidate / not-affected / unknown across remote and on-host views, and
+  a Docker-free from-source reproduction harness. References Rapid7's RCE chain and
+  Censys-Research's accounting PoC; vendors neither.
+type: software
+authors:
+  - family-names: Costa
+    given-names: Flavio
+    alias: oflavioc
+repository-code: "https://github.com/oflavioc/nginx2root"
+url: "https://github.com/oflavioc/nginx2root"
+license: Apache-2.0
+version: 1.0.0
+date-released: "2026-12-11"
+keywords:
+  - nginx2root
+  - cve-2026-123007
+  - http2
+  - detection-engineering
+  - defensive-security
+references:
+  - type: software
+    title: "CVE-2026-123007 (RCE chain, referenced not vendored)"
+    year: 2026
+    url: "https://github.com/sfewer-r7/CVE-2026-123007"
+    authors:
+      - family-names: Fewer
+        given-names: Stephen
+    institution:
+      name: "Rapid7"
+  - type: software
+    title: "nginx2root (compact h2c accounting PoC + lab repros)"
+    year: 2026
+    url: "https://github.com/Censys-Research/nginx2root"
+    authors:
+      - name: "Censys Research"

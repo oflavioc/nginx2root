@@ -1,0 +1,15 @@
+name: test
+on:
+  push:
+  pull_request:
+jobs:
+  regression-gate:
+    name: nginx2root regression gate (test.sh)
+    runs-on: ubuntu-24.04   # pinned so the hosted image toolchain does not silently roll
+    steps:
+      - uses: actions/checkout@v4.2.2   # pinned for a reproducible gate
+      - uses: actions/setup-python@v5.3.0
+        with:
+          python-version: '3.12'
+      - name: Run gate
+        run: bash test.sh
