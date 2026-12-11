@@ -26,7 +26,7 @@ these invariants:
   `VULNERABLE-CANDIDATE` / `NOT-AFFECTED` / `UNKNOWN`. Never collapse `UNKNOWN` into
   "safe", and never turn a banner version alone into a confirmation (backport caveat).
 - **Attribution is load-bearing.** Do not vendor Rapid7's or anyone's exploit code,
-  and do not present another team's lab run as ours. Cite by repo + commit in
+  and do not present another team's lab run as your own. Cite by repo + commit in
   [`third_party/`](third_party/) and [`NOTICE`](NOTICE).
 - **No weaponization.** PRs that make the Tier-3 orchestration more capable against
   non-owned targets, or that remove its loopback/allow-list gating, will be declined.

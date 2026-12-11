@@ -1,10 +1,10 @@
-# Source-level patch confirmation (our analysis)
+# Source-level patch confirmation (my analysis)
 
-We cloned the upstream nginx source and diffed `release-1.31.8` (vulnerable)
+I cloned the upstream nginx source and diffed `release-1.31.8` (vulnerable)
 against `release-1.31.9` (fixed), limited to the HTTP/2 module. The full diff is
 archived at [`../lab/evidence/nginx-1.31.8-to-1.31.9-http2.patch`](../lab/evidence/nginx-1.31.8-to-1.31.9-http2.patch).
 Two hunks are the fixes for the two HTTP/2 CVEs. This is ground truth derived by
-us from the vendor source — independent of any third-party write-up.
+me from the vendor source — independent of any third-party write-up.
 
 ## CVE-2026-123007 — the `send_window` over-credit
 

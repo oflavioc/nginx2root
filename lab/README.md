@@ -1,4 +1,4 @@
-# Lab — from-source confirmation (our own evidence)
+# Lab — from-source confirmation (my own evidence)
 
 Reproducible, Docker-free, TLS-free, loopback-only confirmation of the
 CVE-2026-123007 accounting behaviour, built from the public nginx source tags.
@@ -14,7 +14,7 @@ Requirements: `git`, `gcc`, `make`, and zlib/pcre2 headers. Builds a minimal ngi
 Range-capable resource on `127.0.0.1:8080` (vuln 1.31.8) and `:8090`
 (patched 1.31.9).
 
-## What we found (and why it matters)
+## What I found (and why it matters)
 
 Full record: [`evidence/OUR-LAB-EVIDENCE.json`](evidence/OUR-LAB-EVIDENCE.json).
 

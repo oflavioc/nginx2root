@@ -13,7 +13,7 @@ English-standardized repository, and adds fresh from-source confirmation.
 - **Consolidated intelligence** on all five nginx2root CVEs
   (`intel/NGINX2ROOT-5CVE-MATRIX.md`) — conditions, affected/fixed versions,
   mitigations, and PoC status, attributed to sources.
-- **Source-level patch confirmation** (`intel/PATCH-CONFIRMATION.md`) derived by us
+- **Source-level patch confirmation** (`intel/PATCH-CONFIRMATION.md`) derived by me
   from the upstream `release-1.31.8 → release-1.31.9` diff: the `send_queued` bound-
   check term (CVE-2026-123007) and `ngx_reusable_connection(c, 0)` (CVE-2026-123633).
 - **Three-valued detector** (`scanner/nginx2root_scan.py`) across all five CVEs, with
